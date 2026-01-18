@@ -1,17 +1,19 @@
+from colorama import Fore, Style
 import random
+
 
 rock = "Rock"
 paper = "Paper"
 scissors = "Scissors"
-win_message = "You Win!"
-lose_message = "You Lose!"
+win_message = (Fore.GREEN + "You Win!")
+lose_message = (Fore.RED + "You Lose!")
 player_points = 0
 computer_points = 0
 games = 0
 
 while True:
-
-    player_choice = input("Choose [r]ock, [p]aper or [s]cissors: ")
+    print(Style.RESET_ALL)
+    player_choice = input("Choose [r]ock, [p]aper or [s]cissors: ").lower()
     computer_choice = random.randint(1, 3)
 
     if player_choice == "stop":
@@ -29,7 +31,7 @@ while True:
     elif player_choice == "s":
         player_choice = scissors
     else:
-        print("Invalid choice! ")
+        print("Invalid choice!")
         continue
 
     if computer_choice == 1:
